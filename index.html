@@ -3,66 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>月光唱片｜跟着旋律练习</title>
+<title>月光｜音乐呼吸练习</title>
 <style>
-:root{--ink:#273b4d;--muted:#71838a;--deep:#1d354c;--deep2:#34576a;--cream:#fffaf0;--sage:#dce9df;--sage2:#a9c6b8;--teal:#527f7b;--gold:#e5c98e;--rose:#d9a99a;--shadow:0 22px 65px #132b3b35}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 5%,#607c83 0,#304f63 34%,#1c344b 78%);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink)}
-.shell{max-width:980px;margin:auto;padding:18px 18px 48px}header{height:48px;display:flex;align-items:center;justify-content:space-between;color:#f7efdc;letter-spacing:.08em}.brand{font-size:17px;font-weight:750}.chapter{font-size:14px;opacity:.8}main{max-width:790px;margin:14px auto 0}.page{display:none;animation:appear .65s ease}.page.on{display:block}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.panel{background:var(--cream);border-radius:30px;padding:clamp(22px,5vw,42px);box-shadow:var(--shadow);overflow:hidden}.center{text-align:center}.eyebrow{text-align:center;color:#91a19a;font-size:14px;letter-spacing:.18em;margin:0 0 10px}h1{font-size:clamp(29px,5vw,43px);line-height:1.35;text-align:center;margin:0 0 10px;color:var(--ink)}.sub{font-size:clamp(18px,3.2vw,22px);line-height:1.65;text-align:center;color:var(--muted);margin:0 auto 24px;max-width:620px}
-.hero{height:290px;position:relative;overflow:hidden;border-radius:24px;margin-bottom:27px;background:linear-gradient(180deg,#1d3a55 0%,#426878 66%,#8da6a0 100%)}.moon{position:absolute;width:100px;height:100px;right:15%;top:36px;border-radius:50%;background:#f7e9c4;box-shadow:0 0 0 18px #f7e9c41b,0 0 60px #f7e9c477}.glow{position:absolute;width:260px;height:90px;border-radius:50%;right:1%;top:75px;background:#f7e9c414;filter:blur(16px)}.window{position:absolute;left:7%;top:28px;width:150px;height:215px;border:8px solid #e6d8b8;border-bottom-width:12px;border-radius:75px 75px 8px 8px;background:linear-gradient(180deg,#294a61,#75939a);box-shadow:inset 0 0 0 3px #ffffff26,0 12px 28px #10263855}.window:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;background:#e6d8b8;transform:translateX(-50%)}.window:after{content:"";position:absolute;left:0;right:0;top:58%;height:5px;background:#e6d8b8}.plant{position:absolute;bottom:18px;left:3%;width:205px;height:95px}.plant svg{width:100%;height:100%}.shelf{position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(180deg,#b58c68,#785d4e);box-shadow:0 -5px 14px #243d4b40}.music-ribbon{position:absolute;right:6%;bottom:52px;width:55%;height:100px;opacity:.85}.music-ribbon svg{width:100%;height:100%;overflow:visible}.ribbon-line{fill:none;stroke:#f4e5bd;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:7 12;animation:flow 15s linear infinite}.ribbon-line.second{stroke:#c7ddd0;stroke-width:1.6;animation-duration:19s;animation-direction:reverse}@keyframes flow{to{stroke-dashoffset:-190}}
-.btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:17px;min-width:180px;padding:15px 24px;font-size:19px;font-weight:750;cursor:pointer;transition:transform .2s,filter .2s,background .2s}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.42;cursor:default}.primary{background:#557f7a;color:white;box-shadow:0 8px 18px #557f7a30}.secondary{background:#e8eee7;color:#526e69}.note{font-size:16px;line-height:1.7;color:#87958f;text-align:center;margin:17px 0 0}.safety{margin-top:16px;padding:13px 17px;border-radius:16px;background:#f3eddf;color:#827b6d;font-size:15px;line-height:1.7;text-align:center}
-.guidebox{min-height:345px;border-radius:24px;background:linear-gradient(145deg,#edf4ee,#f7efdf);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}.orb{width:148px;height:148px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fffef7,#c9dfd1 66%,#9bbdb0);box-shadow:0 0 0 14px #ffffff7a,0 12px 35px #78978b30;transform:scale(.86);transition:transform 3s cubic-bezier(.3,.05,.2,1),box-shadow 3s ease}.orb.in{transform:scale(1.13);box-shadow:0 0 0 22px #ffffff80,0 12px 35px #78978b30}.orb.out{transform:scale(.83)}.guideword{font-size:clamp(28px,4.8vw,36px);font-weight:800;color:#52796f;margin-top:25px;text-align:center}.guidecopy{font-size:18px;color:#748780;margin-top:8px;text-align:center;min-height:28px;line-height:1.5}.count{font-size:45px;font-weight:800;line-height:1;color:#557f7a;margin-top:14px;font-variant-numeric:tabular-nums}.count-ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin-top:14px;background:conic-gradient(#80a99a var(--progress,0%),#dce8de 0);position:relative}.count-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#f6f4e9}.count-ring span{position:relative;font-size:25px;font-weight:800;color:#557f7a}.count-ring.smooth{animation:ringfill var(--duration,3s) linear forwards}@keyframes ringfill{from{background:conic-gradient(#80a99a 0%,#dce8de 0)}to{background:conic-gradient(#80a99a 100%,#dce8de 0)}}.count{width:84px;height:84px;border:3px solid #a8c4b6;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:13px auto 0;font-size:23px;font-weight:800;color:#557f7a;background:#f6f4e9;animation:softPulse 3s ease-in-out infinite}.count[style*="display:none"]{display:none!important}@keyframes softPulse{0%,100%{transform:scale(.94)}50%{transform:scale(1.06)}}.global-player{display:none;max-width:790px;margin:12px auto 16px;padding:12px 14px 14px;border-radius:22px;background:#f8f4e9;box-shadow:0 14px 36px #122a3b40}.global-player.visible{display:block}.global-player .player-label{font-size:15px;color:#657e77;margin:0 0 9px 3px;font-weight:700}#ytPlayer{width:100%;height:180px;border-radius:14px;overflow:hidden;background:#20384c}#ytPlayer iframe{width:100%!important;height:180px!important;border:0;border-radius:14px}
-.audio-card{border-radius:22px;padding:17px;background:linear-gradient(145deg,#e9f0eb,#f6eddf);margin:18px 0 22px}.audio-title{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#5c7771;font-size:16px;font-weight:700;margin-bottom:12px}.audio-status{font-size:14px;font-weight:500;color:#8a9a91}.player-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#20384c;display:block}.audio-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:13px}.audio-controls .btn{min-width:135px;padding:12px 18px;font-size:16px}.audio-note{font-size:14px;line-height:1.6;color:#83918a;text-align:center;margin-top:10px}
-.practice-room{min-height:310px;border-radius:24px;background:linear-gradient(145deg,#eaf2ec,#f7efdf);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px;position:relative;overflow:hidden}.phrase-label{font-size:15px;letter-spacing:.12em;color:#91a198;margin-bottom:14px}.phrase{font-size:clamp(30px,5.2vw,43px);font-weight:800;line-height:1.55;text-align:center;color:#456e65;max-width:100%;padding:6px 10px}.phrase.subdued{color:#9eaca4}.wave{width:190px;height:46px;margin-top:17px}.wave svg{width:100%;height:100%}.wave path{fill:none;stroke:#9ebbb0;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:5 8;animation:wave 12s linear infinite}@keyframes wave{to{stroke-dashoffset:-120}}
-.cue{font-size:clamp(23px,4vw,30px);font-weight:800;color:#557d72;text-align:center;min-height:44px;margin-top:19px;line-height:1.45}.hint{font-size:17px;color:#83928a;text-align:center;min-height:28px;margin-top:5px;line-height:1.5}.timer{font-size:43px;color:#557f7a;font-weight:800;margin-top:13px;font-variant-numeric:tabular-nums}.timer small{font-size:18px;font-weight:600}.source-link{color:#557d72;text-decoration:underline;text-underline-offset:3px}.finish-art{height:190px;border-radius:23px;background:linear-gradient(180deg,#203e59,#68878b);position:relative;overflow:hidden;margin-bottom:24px}.finish-art .moon{width:74px;height:74px;top:28px;right:22%}.finish-art .glow{top:45px}.finish-art .music-ribbon{bottom:18px}.finish-art .plant{bottom:0;transform:scale(.8);transform-origin:left bottom}
-@media(max-width:560px){.shell{padding:12px 11px 28px}.hero{height:245px}.window{width:118px;height:175px;left:5%;top:24px}.moon{width:78px;height:78px;right:13%;top:34px}.plant{width:160px}.music-ribbon{width:58%;right:1%;bottom:45px}.panel{border-radius:24px}.btn{width:100%;min-width:0}.guidebox{min-height:315px}.practice-room{min-height:280px}.audio-controls .btn{width:auto;min-width:120px}}
+:root{
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun","Times New Roman",serif;
+  --ink:#44506c;--ink-soft:#6f7d9c;--muted:#8a96b2;--faint:#a6b0c6;
+  --pearl:#fbfcff;--mist:#e4eaf5;--steel:#c4cfe3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{
+  min-height:100svh;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 52% at 50% 26%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,#eef2fa 0%,#e1e8f4 46%,#d3ddee 100%);
+}
+/* vignette + soft floor */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse at 50% 40%,transparent 42%,rgba(150,166,204,.20) 100%),
+    linear-gradient(180deg,transparent 60%,rgba(255,255,255,.34) 100%)}
+/* fine film grain */
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .4  0 0 0 0 .55  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
-.audio-display{display:flex;align-items:center;justify-content:center;gap:17px;margin:8px auto 14px}.audio-dial{--progress:0%;width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#83a99a var(--progress),#dce8de 0);position:relative;transition:background .12s linear}.audio-dial:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#f6f4e9}.audio-dial span{position:relative;font-size:27px;color:#64877c}.audio-readout{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;color:#82928a;font-variant-numeric:tabular-nums}.audio-readout strong{font-size:25px;color:#527f7b}.audio-readout small{display:block;width:100%;font-size:14px;color:#89968e;margin-top:3px}.compact-audio{margin-bottom:16px}.compact-audio .audio-display{margin:4px auto 10px}.lyric-room{min-height:380px}.lyric-lines{white-space:pre-line;text-align:center;font-size:clamp(23px,4.6vw,34px);line-height:1.72;font-weight:800;color:#55796f;padding:3px 4px}.practice-room.inhale:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff55;animation:inhaleGlow 3s ease-in-out infinite;pointer-events:none}.practice-room.inhale>*{position:relative}@keyframes inhaleGlow{0%{transform:scale(.72);opacity:.25}100%{transform:scale(1.25);opacity:.75}}
-@media(max-width:560px){.audio-dial{width:66px;height:66px;flex-basis:66px}.audio-readout strong{font-size:23px}.lyric-room{min-height:360px}.lyric-lines{font-size:clamp(21px,6vw,28px);line-height:1.7}.audio-controls .btn{min-width:120px}}
+/* atmosphere: drifting mist + moonlight shaft */
+.atmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.atmos i{position:absolute;display:block;border-radius:50%;filter:blur(64px);will-change:transform}
+.atmos .m1{width:78vmax;height:34vmax;left:-26vmax;top:2vmax;background:radial-gradient(closest-side,rgba(255,255,255,.80),rgba(255,255,255,0));animation:drift1 34s ease-in-out infinite alternate}
+.atmos .m2{width:70vmax;height:30vmax;right:-24vmax;top:20vmax;background:radial-gradient(closest-side,rgba(255,255,255,.62),rgba(255,255,255,0));animation:drift2 41s ease-in-out infinite alternate}
+.atmos .m3{width:80vmax;height:30vmax;left:-10vmax;bottom:-14vmax;background:radial-gradient(closest-side,rgba(255,255,255,.70),rgba(255,255,255,0));animation:drift1 47s ease-in-out infinite alternate-reverse}
+.atmos .m4{width:60vmax;height:28vmax;left:28vw;top:-12vmax;background:radial-gradient(closest-side,rgba(168,184,222,.30),rgba(168,184,222,0));animation:drift2 38s ease-in-out infinite alternate}
+.atmos .beam{left:50%;top:-6vh;width:46vw;max-width:640px;height:78vh;border-radius:0;transform:translateX(-50%);filter:blur(34px);
+  background:linear-gradient(180deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.22) 55%,rgba(255,255,255,0) 100%);
+  clip-path:polygon(34% 0,66% 0,100% 100%,0 100%);animation:beam 10.5s ease-in-out infinite}
+@keyframes drift1{from{transform:translate3d(-4vw,0,0) scale(1)}to{transform:translate3d(9vw,3vh,0) scale(1.12)}}
+@keyframes drift2{from{transform:translate3d(5vw,2vh,0) scale(1.08)}to{transform:translate3d(-8vw,-3vh,0) scale(.94)}}
+@keyframes beam{0%,100%{opacity:.35}50%{opacity:.8}}
 
-.lyric-lines{overflow-wrap:anywhere}.lyric-line{display:block;opacity:.34;transition:opacity .7s ease,color .7s ease,transform .7s ease}.lyric-line.active{opacity:1;color:#426e66;transform:scale(1.025)}.lyric-line.done{opacity:.62}.practice-room.inhale:before{animation:inhaleGlow 3s ease-in-out both}
+#threeScene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}#threeScene canvas{display:block;width:100%;height:100%}
+.app-shell{position:relative;z-index:1;min-height:100svh;height:100svh;display:flex;flex-direction:column;padding:clamp(18px,3.2vh,30px) clamp(22px,5vw,76px) clamp(22px,4vh,36px)}
+.topbar{height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:space-between;max-width:1320px;width:100%;margin:0 auto;color:var(--muted);font-size:12px;letter-spacing:.22em}
+.brand{font-weight:400;letter-spacing:.5em;color:#7f8dac;font-size:13px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.progress{display:flex;gap:6px;align-items:center}
+.progress i{display:block;width:12px;height:1px;border-radius:1px;background:rgba(122,138,176,.32);transition:all .7s ease}
+.progress i.active{width:30px;background:linear-gradient(90deg,rgba(255,255,255,.9),#8b9bc0);box-shadow:0 0 10px rgba(255,255,255,.9),0 0 3px rgba(139,155,192,.5)}
 
-/* v8 visual redesign: porcelain white, mist blue and soft moonlight */
-:root{--ink:#34485d;--muted:#8293a5;--deep:#eaf2f8;--deep2:#dce9f3;--cream:#fff;--sage:#e8f0f6;--sage2:#c7d9e8;--teal:#6689a8;--gold:#e9d9a9;--rose:#d9c9c1;--shadow:0 18px 54px rgba(71,100,128,.12)}
-html{background:#f3f7fa}body{background:radial-gradient(ellipse at 78% 0%,#e6eff6 0%,#f3f7fa 54%,#edf3f7 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif}
-.shell{max-width:1040px;padding:24px 22px 56px}header{height:42px;color:#657f99;letter-spacing:.035em}.brand{font-size:16px;font-weight:650;letter-spacing:.08em}.chapter{color:#91a3b5;opacity:1;font-size:13px}main{max-width:820px;margin:22px auto 0}.page{animation:appear .42s ease}.panel{background:rgba(255,255,255,.94);border:1px solid rgba(202,218,231,.72);border-radius:28px;padding:clamp(24px,5.3vw,48px);box-shadow:var(--shadow)}.eyebrow{color:#9aabb9;font-size:12px;letter-spacing:.16em;font-weight:650;margin-bottom:13px}h1{font-size:clamp(28px,4.8vw,39px);font-weight:650;letter-spacing:.015em;color:#3c536a;line-height:1.34;margin-bottom:12px}.sub{font-size:clamp(16px,2.5vw,18px);line-height:1.8;color:#8798a8;max-width:570px;margin-bottom:26px}
-.hero{height:300px;border-radius:22px;margin-bottom:30px;background:linear-gradient(180deg,#dce9f2 0%,#c9dce9 62%,#b6ccd9 100%);box-shadow:inset 0 1px 0 #fff9}.moon{background:#f6edcf;box-shadow:0 0 0 16px #fff9,0 0 58px #f6edcf88}.glow{background:#fff7;filter:blur(20px)}.window{border-color:#f8f7f1;background:linear-gradient(180deg,#b9d0df,#e6edf0);box-shadow:inset 0 0 0 3px #ffffff70,0 12px 28px #68839a20}.window:before,.window:after{background:#f8f7f1}.shelf{background:linear-gradient(180deg,#d2c4ae,#b4a58f);box-shadow:0 -5px 14px #657d8d18}.ribbon-line{stroke:#fff9e9}.ribbon-line.second{stroke:#eaf5f7}.plant svg path{stroke:#91b3aa}.plant svg g{fill:#a9c6ba}
-.btnrow{gap:12px;margin-top:27px}.btn{border-radius:999px;min-width:176px;padding:14px 25px;font-size:16px;font-weight:650;letter-spacing:.01em;transition:transform .18s,box-shadow .18s,background .18s}.btn:active{transform:scale(.985)}.primary{background:#789bb8;color:#fff;box-shadow:0 7px 18px #789bb82b}.primary:hover{background:#688eae;box-shadow:0 9px 22px #789bb83b}.secondary{background:#edf3f7;color:#6c879f;border:1px solid #dce7ef}.btn:disabled{opacity:.55}.note{font-size:14px;color:#9aa9b5;margin-top:18px}.safety{background:#f7f5ee;color:#99927e;border:1px solid #eee8d9;font-size:14px}
-.guidebox,.audio-card,.practice-room{background:linear-gradient(145deg,#f0f5f8,#f8f8f4);border:1px solid #e5edf2;border-radius:22px}.audio-card{padding:19px 20px;margin:18px 0 23px}.audio-title{color:#6f879c;font-size:15px;font-weight:650}.audio-status{color:#9aabb8;font-size:13px}.audio-dial{background:conic-gradient(#9db8ce var(--progress),#e4edf3 0)}.audio-dial:before{background:#f8fbfc}.audio-dial span{color:#789bb8}.audio-readout{color:#9aa9b6}.audio-readout strong{color:#587b9a;font-weight:650}.audio-readout small{color:#9aa9b6}.audio-controls .btn{min-width:132px;padding:11px 19px;font-size:15px}.audio-note{color:#9aa9b6;font-size:13px}.practice-room{min-height:320px;padding:28px 20px;box-shadow:inset 0 1px 0 #fff}.phrase-label{font-size:13px;letter-spacing:.12em;color:#9aabb9;font-weight:600;margin-bottom:12px}.phrase{font-size:clamp(29px,5vw,41px);font-weight:650;line-height:1.5;color:#526f89;letter-spacing:.025em}.lyric-room{min-height:390px}.lyric-lines{font-size:clamp(23px,4.2vw,33px);line-height:1.75;font-weight:650;color:#718ba2}.lyric-line{transition:opacity .65s ease,color .65s ease,transform .65s ease}.lyric-line.active{color:#4f7597;transform:scale(1.015)}.lyric-line.done{opacity:.45}.wave{opacity:.48}.wave path{stroke:#9ebbd0}.cue{font-size:clamp(20px,3.6vw,25px);font-weight:650;color:#6c8da9;margin-top:20px}.hint{font-size:15px;color:#9aa9b6}.count{border:2px solid #b7cbd9;color:#688aa7;background:#f8fbfc;animation:none;font-weight:650}.practice-room.inhale:before{background:#fff9;animation:inhaleGlow 2s ease-in-out both}
-/* The phrase-ending orb gives a quiet visual lead-in before the breath pause. */
-.phrase-orb{width:54px;height:54px;flex:0 0 54px;border-radius:50%;margin-top:14px;position:relative;background:radial-gradient(circle at 35% 28%,#fff 0%,#e9f1f6 54%,#d4e3ed 100%);border:1px solid #d8e6ef;box-shadow:0 5px 16px #8faec21c;transform:scale(.78);opacity:.68;transition:transform 1.45s cubic-bezier(.18,.72,.2,1),opacity 1.1s ease,background 1.1s ease,box-shadow 1.2s ease}
-.phrase-orb.filling{transform:scale(1.22);opacity:1;background:radial-gradient(circle at 34% 26%,#fffdf3 0%,#f1e8c9 35%,#c5d9e8 100%);box-shadow:0 0 0 9px #e7eff4a8,0 8px 22px #8faec235}
-.practice-room.inhale .phrase-orb{transform:scale(1.12);opacity:1;background:radial-gradient(circle at 35% 28%,#fffdf4,#efe5c4 60%,#d8e5ed)}
-.practice-room.inhale .phrase-orb:after{content:"";position:absolute;inset:-11px;border:1px solid #d7e3e8;border-radius:50%;animation:breathHalo 2s ease-out both}@keyframes breathHalo{from{transform:scale(.78);opacity:.65}to{transform:scale(1.3);opacity:0}}
-.practice-room .wave{margin-top:12px}.practice-room.inhale:before{width:150px;height:150px;background:#fff5}
-.finish-art{background:linear-gradient(180deg,#dce9f2,#a9c5d5)}.source-link{color:#6689a8}
-@media(max-width:560px){.shell{padding:12px 12px 30px}header{height:38px}.chapter{font-size:12px}.panel{border-radius:22px;padding:23px 18px}.hero{height:238px}.window{width:118px;height:175px;left:5%;top:24px}.moon{width:78px;height:78px;right:13%;top:34px}.plant{width:160px}.music-ribbon{width:58%;right:1%;bottom:45px}.btn{width:100%;min-width:0;padding:14px 20px}.audio-controls .btn{width:auto;min-width:112px}.practice-room{min-height:278px;padding:24px 13px}.lyric-room{min-height:350px}.lyric-lines{font-size:clamp(21px,6vw,27px);line-height:1.72}.phrase{font-size:clamp(27px,7vw,34px)}.phrase-orb{width:48px;height:48px;flex-basis:48px}}
+main{position:relative;flex:1;min-height:0;width:100%;max-width:1320px;margin:0 auto}
+.page{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;animation:pageIn 1s cubic-bezier(.2,.75,.25,1)}
+.page.on{display:flex}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.visual-space{height:clamp(230px,43vh,440px);width:100%;flex:0 0 auto}
+.content{width:min(760px,100%);display:flex;flex-direction:column;align-items:center;gap:0;position:relative}
+.eyebrow{display:none}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.4;letter-spacing:.16em;text-indent:.16em;font-weight:300;color:#3f4b69;margin:0 0 10px;text-wrap:balance;
+  text-shadow:0 1px 0 rgba(255,255,255,.9),0 10px 34px rgba(255,255,255,.75)}
+.sub{font-size:clamp(15px,1.6vw,17px);line-height:1.85;color:var(--ink-soft);margin:0;letter-spacing:.14em;font-weight:300;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.dynamic{min-height:29px;margin:8px 0 0;font-size:clamp(17px,2vw,20px);line-height:1.6;color:#5d6b8c;letter-spacing:.14em;font-weight:400;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.dynamic:empty{display:none}
+.micro{font-size:12px;color:var(--faint);letter-spacing:.1em;margin:8px 0 0;min-height:14px}
+.actions{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:26px;min-height:52px}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;transition:transform .45s cubic-bezier(.2,.75,.25,1),background .4s ease,box-shadow .45s ease,opacity .3s ease,color .3s ease}
+.btn:focus-visible{outline:1px solid #8b9bc0;outline-offset:5px}
+.btn:disabled{opacity:.4;cursor:default}
+.primary{position:relative;min-width:164px;height:52px;padding:0 36px 0 calc(36px + .34em);border-radius:999px;color:#4b5876;font-size:15px;letter-spacing:.34em;font-weight:400;
+  background:linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(244,247,253,.58) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 16px 36px rgba(96,114,160,.20),0 2px 6px rgba(96,114,160,.08),0 0 0 6px rgba(255,255,255,.22),inset 0 1px 0 #fff,inset 0 -12px 22px rgba(176,190,224,.18);
+  overflow:hidden}
+.primary:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);transition:left .9s ease;pointer-events:none}
+.primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 22px 44px rgba(96,114,160,.26),0 0 0 8px rgba(255,255,255,.30),0 0 34px rgba(255,255,255,.9),inset 0 1px 0 #fff,inset 0 -12px 22px rgba(176,190,224,.18)}
+.primary:hover:not(:disabled):after{left:130%}
+.primary:active:not(:disabled){transform:translateY(0)}
+.secondary{height:42px;padding:0 10px;background:transparent;color:#7886a6;font-size:14px;letter-spacing:.2em;border-bottom:1px solid rgba(120,134,166,.28);border-radius:0}
+.secondary:hover:not(:disabled){color:#46536f;border-bottom-color:rgba(70,83,111,.5)}
 
+.audio-mark{width:1px;height:1px;margin:0;opacity:0;position:absolute;pointer-events:none}
+.audio-time{font-size:12px;letter-spacing:.2em;color:#8f9bb6;margin-top:14px;font-variant-numeric:tabular-nums}
+.phrase-label{font-size:12px;letter-spacing:.3em;color:#97a2bc;margin:0 0 8px}
+.phrase{font-size:clamp(28px,4.4vw,48px);line-height:1.5;letter-spacing:.14em;color:#3f4b69;font-weight:300;margin:0 auto;max-width:900px;text-wrap:balance;text-shadow:0 1px 0 rgba(255,255,255,.9),0 10px 34px rgba(255,255,255,.7)}
+.lyric-lines{display:flex;flex-direction:column;align-items:center;gap:3px}
+.lyric-line{display:none;color:#3f4b69;transition:opacity .5s ease,transform .5s ease}
+.lyric-line.active{display:block;animation:lyricIn .8s ease both;text-shadow:0 1px 0 rgba(255,255,255,.9),0 6px 30px rgba(255,255,255,.8)}
+.lyric-line.done{display:none}
+@keyframes lyricIn{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+.practice-content{margin-top:-2px}.practice-content .dynamic{margin-top:12px}.practice-content .actions{margin-top:21px}
+.small-result{font-size:13px;color:#8d99b4;margin-top:8px;min-height:18px;letter-spacing:.08em}
+.finish h1{font-size:clamp(30px,4.2vw,46px)}
+#prepNextBtn{display:none}
+
+@media(max-width:700px){
+  .app-shell{padding:14px 18px 20px}.topbar{height:24px;flex-basis:24px}
+  .visual-space{height:clamp(220px,38vh,330px)}.content{max-width:560px}
+  h1{font-size:clamp(28px,7.6vw,38px);letter-spacing:.12em}.sub{font-size:15px}
+  .dynamic{font-size:17px;margin-top:11px}.actions{margin-top:22px}
+  .primary{height:52px;min-width:158px}.phrase{font-size:clamp(26px,6.8vw,37px);letter-spacing:.1em}
+  .practice-content{margin-top:0}.practice-content .actions{margin-top:17px}
+}
+@media(max-height:680px){.visual-space{height:clamp(175px,31vh,260px)}.actions{margin-top:16px}.dynamic{margin-top:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="shell">
-<header><div class="brand">月光唱片</div><div class="chapter" id="chapter">音乐呼吸练习</div></header>
+<div class="atmos" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i><i class="beam"></i></div>
+<div class="app-shell">
+<header class="topbar"><div class="brand">月 光</div><div class="progress" id="progressDots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i><i></i></div></header>
+<div id="threeScene" aria-hidden="true"></div>
 <audio id="songAudio" preload="auto" playsinline style="display:none"></audio>
 <main>
-<section class="page on" id="p0"><div class="panel">
-<div class="hero"><div class="window"></div><div class="glow"></div><div class="moon"></div><div class="music-ribbon"><svg viewBox="0 0 500 100" aria-hidden="true"><path class="ribbon-line" d="M0 60 C55 8 95 8 145 55 S235 100 285 48 S390 4 500 54"/><path class="ribbon-line second" d="M0 82 C65 32 105 28 160 70 S255 112 315 64 S420 30 500 70"/></svg></div><div class="plant"><svg viewBox="0 0 220 100" aria-hidden="true"><path d="M20 94 Q45 58 67 24 M48 95 Q66 60 100 38 M90 96 Q100 52 130 12 M132 96 Q145 56 180 34" stroke="#9cb6a1" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#b7cbb1"><ellipse cx="52" cy="46" rx="13" ry="28" transform="rotate(-35 52 46)"/><ellipse cx="84" cy="56" rx="12" ry="26" transform="rotate(45 84 56)"/><ellipse cx="123" cy="35" rx="13" ry="27" transform="rotate(-28 123 35)"/><ellipse cx="158" cy="57" rx="12" ry="25" transform="rotate(42 158 57)"/><ellipse cx="29" cy="74" rx="10" ry="22" transform="rotate(-42 29 74)"/></g><path d="M0 97 H220" stroke="#e6d1a9" stroke-width="7"/></svg></div><div class="shelf"></div></div>
-<div class="eyebrow">熟悉的旋律 · 轻轻地唱</div><h1>今晚，一起唱《月亮代表我的心》</h1><p class="sub">听着邓丽君的原唱，跟着熟悉的旋律，慢慢唱。</p>
-<div class="btnrow"><button class="btn primary" onclick="go(1)">开始练习</button></div><div class="note">不用唱得很大声，舒服就好。</div></div><div class="safety">如果感到头晕、胸闷或明显气促，请停下来休息。不要勉强吸气或发声。</div></section>
-
-<section class="page" id="p1"><div class="panel"><div class="eyebrow">第一步</div><h1>先让呼吸舒服一点</h1><p class="sub">跟着圆圈，轻轻吸气，再慢慢呼气。</p><div class="guidebox"><div class="orb" id="prepOrb"></div><div class="guideword" id="prepTitle">准备开始</div><div class="guidecopy" id="prepHint">一共两轮，不用吸得很满</div><div class="count-ring" id="prepRing"><span id="prepCount">—</span></div></div><div class="btnrow"><button class="btn primary" id="prepBtn" onclick="startPrep()">开始呼吸</button><button class="btn secondary" onclick="go(2)">下一步</button></div></div></section>
-
-<section class="page" id="p2"><div class="panel"><div class="eyebrow">第二步</div><h1>试试轻轻发出“啊”</h1><p class="sub">先吸气，再舒服地发声，想停就停。</p><div class="guidebox"><div class="orb" id="voiceOrb"></div><div class="guideword" id="voiceTitle">准备开始</div><div class="guidecopy" id="voiceHint">按下开始，会先提示吸气</div><div class="timer" id="voiceTime" style="display:none">0.0 <small>秒</small></div></div><div class="btnrow"><button class="btn primary" id="voiceBtn" onclick="startVoice()">开始</button><button class="btn secondary" onclick="go(3)">下一步</button></div><div class="note" id="voiceResult" style="display:none">这次发声：<strong id="voiceResultTime"></strong>。不用比较长短。</div></div></section>
-
-<section class="page" id="p3"><div class="panel"><div class="eyebrow">第三步 · 先听一听</div><h1>听听熟悉的旋律</h1><p class="sub">先完整听一遍，熟悉旋律和歌词的自然停顿。</p><div class="audio-card"><div class="audio-title"><span>《月亮代表我的心》</span><span class="audio-status" id="audioStatus">本地音频已准备</span></div><div class="audio-display"><div class="audio-dial" id="listenDial"><span>♫</span></div><div class="audio-readout"><strong id="listenTime">00:00</strong><span> / 00:25</span><small>听一听熟悉的旋律</small></div></div><div class="audio-controls"><button class="btn primary" id="listenPlayBtn" onclick="playWholeSong()">播放录音</button><button class="btn secondary" onclick="pauseSong()">暂停</button></div><div class="audio-note"></div></div><div class="cue">先听一听，不用跟唱</div><div class="btnrow"><button class="btn primary" onclick="go(4)">听好了，开始跟唱</button></div></div></section>
-
-<section class="page" id="p4"><div class="panel"><div class="eyebrow">第四步 · 跟旋律练习</div><h1>跟着旋律唱“啊”</h1><p class="sub">跟着旋律分段发出“啊”，每段之间会自然停下来吸气。</p><div class="audio-card compact-audio"><div class="audio-title"><span>《月亮代表我的心》</span><span class="audio-status" id="ahAudioStatus">准备练习</span></div><div class="audio-display"><div class="audio-dial" id="ahDial"><span>♫</span></div><div class="audio-readout"><strong id="ahTime">00:00</strong><span id="ahDuration"> / 00:07</span><small>跟着旋律轻轻发声</small></div></div><div class="audio-controls"><button class="btn secondary" id="ahToggleBtn" onclick="togglePracticeAudio('ah')">暂停播放</button></div></div><div class="practice-room"><div class="phrase-label" id="ahLabel">准备练习</div><div class="phrase" id="ahPhrase">啊——</div><div class="phrase-orb" id="ahOrb" aria-hidden="true"></div><div class="wave"><svg viewBox="0 0 190 46" aria-hidden="true"><path d="M2 23 C15 23 15 8 28 8 S42 38 55 38 S69 12 82 12 S96 32 109 32 S123 7 136 7 S150 38 163 38 S177 23 188 23"/></svg></div></div><div class="cue" id="ahCue">先轻轻吸气</div><div class="hint" id="ahHint">吸气结束后，音乐会自动开始</div><div class="count" id="ahCount" style="display:none"></div><div class="btnrow"><button class="btn primary" id="ahBtn" onclick="startPractice('ah')">开始跟唱</button><button class="btn secondary" id="toLyricBtn" style="display:none" onclick="go(5)">下一步：加入歌词</button></div></div></section>
-
-<section class="page" id="p5"><div class="panel"><div class="eyebrow">第五步 · 加入歌词</div><h1>跟着旋律唱歌词</h1><p class="sub">跟着熟悉的旋律轻轻唱，每段之间会自然停下来吸气。</p><div class="audio-card compact-audio"><div class="audio-title"><span>《月亮代表我的心》</span><span class="audio-status" id="lyricAudioStatus">准备练习</span></div><div class="audio-display"><div class="audio-dial" id="lyricDial"><span>♫</span></div><div class="audio-readout"><strong id="lyricTime">00:00</strong><span id="ahDuration"> / 00:07</span><small>跟着旋律轻轻发声</small></div></div><div class="audio-controls"><button class="btn secondary" id="lyricToggleBtn" onclick="togglePracticeAudio('lyric')">暂停播放</button></div></div><div class="practice-room lyric-room"><div class="phrase-label" id="lyricLabel">准备练习</div><div class="lyric-lines" id="lyricPhrase">你问我爱你有多深<br>我爱你有几分<br>我的情也真<br>我的爱也真<br>月亮代表我的心</div><div class="phrase-orb" id="lyricOrb" aria-hidden="true"></div><div class="wave"><svg viewBox="0 0 190 46" aria-hidden="true"><path d="M2 23 C15 23 15 8 28 8 S42 38 55 38 S69 12 82 12 S96 32 109 32 S123 7 136 7 S150 38 163 38 S177 23 188 23"/></svg></div></div><div class="cue" id="lyricCue">先轻轻吸气</div><div class="hint" id="lyricHint">吸气结束后，音乐会自动开始</div><div class="count" id="lyricCount" style="display:none"></div><div class="btnrow"><button class="btn primary" id="lyricBtn" onclick="startPractice('lyric')">开始跟唱</button><button class="btn secondary" id="finishBtn" style="display:none" onclick="go(6)">完成练习</button></div><div class="note"></div></div></section>
-
-<section class="page" id="p6"><div class="panel center"><div class="finish-art"><div class="moon"></div><div class="glow"></div><div class="music-ribbon"><svg viewBox="0 0 500 100" aria-hidden="true"><path class="ribbon-line" d="M0 60 C55 8 95 8 145 55 S235 100 285 48 S390 4 500 54"/><path class="ribbon-line second" d="M0 82 C65 32 105 28 160 70 S255 112 315 64 S420 30 500 70"/></svg></div><div class="plant"><svg viewBox="0 0 220 100" aria-hidden="true"><path d="M20 94 Q45 58 67 24 M48 95 Q66 60 100 38 M90 96 Q100 52 130 12 M132 96 Q145 56 180 34" stroke="#9cb6a1" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#b7cbb1"><ellipse cx="52" cy="46" rx="13" ry="28" transform="rotate(-35 52 46)"/><ellipse cx="84" cy="56" rx="12" ry="26" transform="rotate(45 84 56)"/><ellipse cx="123" cy="35" rx="13" ry="27" transform="rotate(-28 123 35)"/><ellipse cx="158" cy="57" rx="12" ry="25" transform="rotate(42 158 57)"/></g></svg></div></div><div class="eyebrow">今天的练习</div><h1>唱完啦，休息一下</h1><p class="sub">谢谢你认真跟唱。喝口水，放松一下。</p><div class="btnrow"><button class="btn primary" onclick="go(1)">再练习一次</button><button class="btn secondary" onclick="go(0)">结束</button></div></div></section>
-</main>
-</div>
+<section class="page on" id="p0"><div class="visual-space"></div><div class="content"><h1>月亮代表我的心</h1><p class="sub">跟着熟悉的旋律，慢慢来。</p><div class="actions"><button class="btn primary" onclick="go(1)">开始</button></div></div></section>
+<section class="page" id="p1"><div class="visual-space"></div><div class="content"><h1>呼吸</h1><p class="dynamic" id="prepTitle">准备好了吗</p><p class="sub" id="prepHint">找个舒服的姿势，放松肩膀。</p><span id="prepVisual" hidden></span><div class="actions"><button class="btn primary" id="prepBtn" onclick="startPrep()">开始</button><button class="btn secondary" id="prepNextBtn" onclick="go(2)">继续</button></div><span id="prepCount" hidden></span><span id="prepOrb" hidden></span></div></section>
+<section class="page" id="p2"><div class="visual-space"></div><div class="content"><h1 id="voiceTitle">轻轻发出「啊」</h1><p class="dynamic" id="voiceHint">先准备一下。</p><p class="audio-time" id="voiceTime" style="display:none"></p><p class="small-result" id="voiceResult" style="display:none">这次发声 <strong id="voiceResultTime"></strong></p><div class="actions"><button class="btn primary" id="voiceBtn" onclick="startVoice()">开始</button></div><span id="voiceOrb" hidden></span></div></section>
+<section class="page" id="p3"><div class="visual-space"></div><div class="content"><h1>月亮代表我的心</h1><div class="audio-mark"></div><button class="btn primary" id="listenPlayBtn" onclick="playWholeSong()">播放</button><p class="audio-time" id="listenTime">00:00</p><div class="actions"><button class="btn secondary" onclick="go(4)">继续</button></div></div></section>
+<section class="page" id="p4"><div class="visual-space"></div><div class="content practice-content"><h1>啊——</h1><p class="phrase-label" id="ahLabel">准备开始</p><p class="phrase" id="ahPhrase">啊——</p><p class="dynamic" id="ahCue">慢慢准备</p><p class="sub" id="ahHint"></p><p class="micro" id="ahCount" style="display:none"></p><div class="actions"><button class="btn primary" id="ahBtn" onclick="startPractice('ah')">开始跟唱</button><button class="btn secondary" id="toLyricBtn" style="display:none" onclick="go(5)">加入歌词</button></div><span id="ahOrb" hidden></span></div></section>
+<section class="page" id="p5"><div class="visual-space"></div><div class="content practice-content"><h1>轻轻唱</h1><p class="phrase-label" id="lyricLabel">准备开始</p><div class="phrase lyric-lines" id="lyricPhrase"><span>你问我爱你有多深</span><span>我爱你有几分</span><span>我的情也真，我的爱也真</span><span>月亮代表我的心</span></div><p class="dynamic" id="lyricCue">慢慢准备</p><p class="sub" id="lyricHint"></p><p class="micro" id="lyricCount" style="display:none"></p><div class="actions"><button class="btn primary" id="lyricBtn" onclick="startPractice('lyric')">开始跟唱</button><button class="btn secondary" id="finishBtn" style="display:none" onclick="go(6)">完成</button></div><span id="lyricOrb" hidden></span></div></section>
+<section class="page finish" id="p6"><div class="visual-space"></div><div class="content"><h1>今天就到这里。</h1><p class="sub">好好休息一下。</p><div class="actions"><button class="btn primary" onclick="go(0)">结束</button></div><span id="finishOrb" hidden></span></div></section>
+</main></div>
 <script>
 const pages=[...document.querySelectorAll('.page')];
 const audioEl=document.getElementById('songAudio');
@@ -70,31 +127,26 @@ audioEl.src='data:audio/mpeg;base64,SUQzBAAAAAABQ1RYWFgAAAASAAADbWFqb3JfYnJhbmQA
 audioEl.preload='auto';audioEl.volume=1;
 let jobs=[],prepTimer=null,voiceTick=null,voiceStart=0,activeMode=null,practiceTimer=null,practiceUnlocked=false;
 const $=id=>document.getElementById(id);
+const prepNextBtn=document.getElementById("prepNextBtn");
 function later(fn,ms){const id=setTimeout(fn,ms);jobs.push(id);return id}
 function clearJobs(){jobs.forEach(clearTimeout);jobs=[];clearTimeout(prepTimer);prepTimer=null;clearInterval(voiceTick);voiceTick=null;clearTimeout(practiceTimer);practiceTimer=null}
 function formatTime(s){if(!Number.isFinite(s)||s<0)s=0;const m=Math.floor(s/60),sec=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
 function updateAudioUI(){const duration=audioEl.duration||24.94,current=audioEl.currentTime||0,p=Math.max(0,Math.min(100,current/duration*100));['listen','ah','lyric'].forEach(k=>{const t=$(k==='listen'?'listenTime':k+'Time'),d=$(k==='listen'?'listenDial':k+'Dial');if(t)t.textContent=formatTime(current);if(d)d.style.setProperty('--progress',p+'%')});if(activeMode){const label=$(activeMode+'Duration');if(label)label.textContent=' / '+formatTime(duration)}}
 function setStatuses(text){['audioStatus','ahAudioStatus','lyricAudioStatus'].forEach(id=>{if($(id))$(id).textContent=text})}
 function stopAudio(reset=true){audioEl.pause();audioEl.muted=false;audioEl.volume=1;if(reset){try{audioEl.currentTime=0}catch(e){}}updateAudioUI()}
-function go(n){clearJobs();clearTimeout(phrasePauseTimer);if(phraseWatch)clearInterval(phraseWatch);phraseWatch=null;stopAudio(true);activeMode=null;pages.forEach((p,i)=>p.classList.toggle('on',i===n));$('chapter').textContent=n===0?'音乐呼吸练习':`第 ${Math.min(n,5)} 步`;window.scrollTo({top:0,behavior:'smooth'});
- if(n===1){prepBtn.disabled=false;prepBtn.textContent='开始呼吸';prepTitle.textContent='准备开始';prepHint.textContent='一共两轮，不用吸得很满';prepOrb.className='orb';prepRing.className='count-ring';prepCount.textContent='—'}
- if(n===2){voiceBtn.disabled=false;voiceBtn.textContent='开始';voiceBtn.onclick=startVoice;voiceTitle.textContent='准备开始';voiceHint.textContent='按下开始，会先提示吸气';voiceTime.style.display='none';voiceResult.style.display='none';voiceOrb.className='orb'}
- if(n===3){setStatuses('本地音频已准备');$('listenPlayBtn').textContent='播放录音'}
- if(n===4||n===5){const mode=n===4?'ah':'lyric',prefix=mode;$(prefix+'Btn').disabled=false;$(prefix+'Btn').textContent='开始跟唱';$(prefix+'Btn').onclick=()=>startPractice(mode);$(prefix+'Cue').textContent='先轻轻吸气';$(prefix+'Hint').textContent='吸气结束后，音乐会自动开始';$(prefix+'Count').style.display='none';$(prefix+'Label').textContent='准备练习';if(mode==='ah')$('ahPhrase').textContent='啊——';else $('lyricPhrase').innerHTML=PHRASES.map((p,i)=>`<span class="lyric-line ${i===0?'active':''}">${p.text}</span>`).join('');if(mode==='ah'){$('ahAudioStatus').textContent='准备练习';$('toLyricBtn').style.display='none';$('ahToggleBtn').textContent='暂停播放';$('ahToggleBtn').disabled=false}else{$('lyricAudioStatus').textContent='准备练习';$('finishBtn').style.display='none';$('lyricToggleBtn').textContent='暂停播放';$('lyricToggleBtn').disabled=false}const room=document.querySelector('#p'+n+' .practice-room');room.classList.remove('inhale')}
-}
+function go(n){clearJobs();clearTimeout(phrasePauseTimer);if(phraseWatch)clearInterval(phraseWatch);phraseWatch=null;stopAudio(true);activeMode=null;pages.forEach((p,i)=>p.classList.toggle('on',i===n));const dots=[...document.querySelectorAll('#progressDots i')];dots.forEach((d,i)=>d.classList.toggle('active',i===Math.max(0,Math.min(5,n-1))));if(n===0)dots.forEach(d=>d.classList.remove('active'));if(n===1){prepBtn.disabled=false;prepBtn.textContent='开始';prepBtn.onclick=startPrep;prepNextBtn.style.display='none';prepTitle.textContent='准备好了吗';prepHint.textContent='找个舒服的姿势，放松肩膀。';prepVisual.textContent='';prepCount.textContent='';window.setMoonState?.('idle')}if(n===2){voiceBtn.disabled=false;voiceBtn.textContent='开始';voiceBtn.onclick=startVoice;voiceTitle.textContent='轻轻发出「啊」';voiceHint.textContent='先准备一下。';voiceTime.style.display='none';window.setMoonState?.('idle')}if(n===4||n===5)window.setMoonState?.('idle');window.scrollTo({top:0,behavior:'smooth'});}
 function runCount(element,seconds,callback){let left=seconds;element.style.display='flex';element.textContent=left+' 秒';function tick(){if(left<=1){element.style.display='none';callback();return}left--;element.textContent=left+' 秒';prepTimer=setTimeout(tick,1000)}prepTimer=setTimeout(tick,1000)}
-function startPrep(){clearTimeout(prepTimer);prepBtn.disabled=true;let round=0;function phase(isInhale){const title=isInhale?'轻轻吸气':'慢慢呼气',hint=isInhale?'不用吸得很满':'自然地呼出来',duration=isInhale?3:4;prepTitle.textContent=title;prepHint.textContent=hint;prepOrb.className=isInhale?'orb in':'orb out';prepRing.style.setProperty('--duration',duration+'s');prepRing.className='count-ring smooth';let left=duration;function tick(){prepCount.textContent=left+' 秒';if(left<=1){if(isInhale){prepTimer=setTimeout(()=>phase(false),1000)}else{round++;if(round>=2){prepTimer=setTimeout(()=>{prepTitle.textContent='呼吸准备好了';prepHint.textContent='可以进入下一步';prepOrb.className='orb';prepRing.className='count-ring';prepCount.textContent='完成';prepBtn.disabled=false;prepBtn.textContent='再做一次'},1000)}else{prepTimer=setTimeout(()=>phase(true),1000)}}return}left--;prepTimer=setTimeout(tick,1000)}tick()}phase(true)}
-function startVoice(){clearJobs();voiceBtn.disabled=true;voiceResult.style.display='none';voiceTime.style.display='block';voiceTitle.textContent='轻轻吸气';voiceHint.textContent='不用吸得很满';voiceOrb.className='orb in';let left=2;function inhaleTick(){voiceTime.textContent=left+' 秒';if(left<=1){later(()=>{voiceTitle.textContent='发出“啊”';voiceHint.textContent='觉得唱完了，按下面的按钮';voiceOrb.className='orb';voiceStart=performance.now();voiceTime.textContent='0.0 秒';voiceTick=setInterval(()=>{voiceTime.textContent=((performance.now()-voiceStart)/1000).toFixed(1)+' 秒'},100);voiceBtn.disabled=false;voiceBtn.textContent='我唱完了';voiceBtn.onclick=finishVoice},1000);return}left--;later(inhaleTick,1000)}inhaleTick()}
-function finishVoice(){const seconds=(performance.now()-voiceStart)/1000;clearInterval(voiceTick);voiceTick=null;voiceTime.textContent=seconds.toFixed(1)+' 秒';voiceTitle.textContent='完成';voiceHint.textContent='可以休息一下';voiceOrb.className='orb';voiceResultTime.textContent=seconds.toFixed(1)+' 秒';voiceResult.style.display='block';voiceBtn.textContent='再试一次';voiceBtn.onclick=startVoice}
-function playWholeSong(){if(audioEl.src!==fullSongSrc){audioEl.pause();audioEl.src=fullSongSrc;audioEl.load()}if(audioEl.ended||(audioEl.duration&&audioEl.currentTime>=audioEl.duration-0.05))audioEl.currentTime=0;audioEl.muted=false;audioEl.volume=1;audioEl.play().then(()=>{setStatuses('正在播放');$('listenPlayBtn').textContent='继续播放'}).catch(()=>{setStatuses('播放失败，请重试')})}
+function startPrep(){clearJobs();prepNextBtn.style.display='none';prepBtn.disabled=true;prepBtn.textContent='准备中';prepTitle.textContent='慢慢准备';prepHint.textContent='放松肩膀，准备好了再开始。';prepVisual.textContent='';prepCount.textContent='';window.setMoonState?.('settle');let ready=4;function wait(){if(ready--<=0){phase(true,0);return}prepTimer=setTimeout(wait,1000)}function phase(inhale,round){const duration=inhale?3:4;prepTitle.textContent=inhale?'轻轻吸气':'自然呼气';prepHint.textContent=inhale?'让身体自然吸入空气':'慢慢呼出来，不用刻意用力';window.setMoonState?.(inhale?'inhale':'exhale');let left=duration;function tick(){if(left<=1){if(inhale)prepTimer=setTimeout(()=>phase(false,round),500);else if(round<1)prepTimer=setTimeout(()=>phase(true,round+1),500);else prepTimer=setTimeout(()=>{prepTitle.textContent='呼吸准备好了';prepHint.textContent='';prepVisual.textContent='';prepBtn.disabled=false;prepBtn.textContent='再练一次';prepBtn.onclick=startPrep;prepNextBtn.style.display='inline-block';window.setMoonState?.('idle')},700);return}left--;prepTimer=setTimeout(tick,1000)}tick()}wait();}
+function startVoice(){clearJobs();voiceBtn.disabled=true;voiceTitle.textContent='先慢慢准备';voiceHint.textContent='放松肩膀，舒服地坐好。';voiceTime.style.display='none';window.setMoonState?.('settle');let ready=4;function wait(){if(ready--<=0){inhale();return}voiceTick=setTimeout(wait,1000)}function inhale(){voiceTitle.textContent='轻轻吸气';voiceHint.textContent='自然吸气，不用吸得很满。';window.setMoonState?.('inhale');let left=2;function tick(){if(left<=1){voiceTitle.textContent='发出「啊」';voiceHint.textContent='觉得唱完了，就按下面的按钮。';voiceStart=performance.now();voiceTime.style.display='block';voiceTime.textContent='';voiceTick=setInterval(()=>{voiceTime.textContent=((performance.now()-voiceStart)/1000).toFixed(1)+' 秒'},100);voiceBtn.disabled=false;voiceBtn.textContent='结束';voiceBtn.onclick=finishVoice;window.setMoonState?.('sound');return}left--;voiceTick=setTimeout(tick,1000)}tick()}wait();}
+function finishVoice(){clearInterval(voiceTick);voiceTick=null;voiceTitle.textContent='很好';voiceHint.textContent='';voiceTime.style.display='none';voiceResult.style.display='none';voiceBtn.disabled=false;voiceBtn.textContent='继续';voiceBtn.onclick=()=>go(3);window.setMoonState?.('idle');}
+function playWholeSong(){if(!audioEl.paused&&!audioEl.ended){pauseSong();$('listenPlayBtn').textContent='继续播放';return}if(audioEl.src!==fullSongSrc){audioEl.pause();audioEl.src=fullSongSrc;audioEl.load()}if(audioEl.ended||(audioEl.duration&&audioEl.currentTime>=audioEl.duration-0.05))audioEl.currentTime=0;audioEl.muted=false;audioEl.volume=1;audioEl.play().then(()=>{setStatuses('正在播放');$('listenPlayBtn').textContent='继续播放'}).catch(()=>{setStatuses('播放失败，请重试')})}
 function pauseSong(){audioEl.pause();audioEl.muted=false;setStatuses('已暂停');$('listenPlayBtn').textContent='继续播放'}
 function togglePracticeAudio(mode){
  const btn=$(mode==='ah'?'ahToggleBtn':'lyricToggleBtn');
  if(audioEl.paused){audioEl.muted=false;audioEl.play().then(()=>{setStatuses('正在播放');btn.textContent='暂停播放'}).catch(()=>setStatuses('无法继续播放'))}
  else{audioEl.pause();setStatuses('已暂停');btn.textContent='继续播放'}
 }
-// 依据本段录音的五个歌词乐句设置播放区间。时间点是当前原型的初始标记，
-// 后续可在实际试听时微调；三种练习共用同一份区间数据。
+// 四段录音与四句歌词一一对应；啊跟唱和歌词跟唱共用同一段落顺序。
 const PHRASES=[
  {text:'你问我爱你有多深'},
  {text:'我爱你有几分'},
@@ -116,80 +168,491 @@ function renderPracticePhrase(mode,index){
  else phrase.innerHTML=PHRASES.map((p,i)=>`<span class="lyric-line ${i===index?'active':i<index?'done':''}">${p.text}</span>`).join('');
  const orb=$(mode+'Orb');if(orb)orb.classList.remove('filling');
 }
-function setInhaleCue(mode,seconds){
- const toggle=$(mode==='ah'?'ahToggleBtn':'lyricToggleBtn');toggle.disabled=true;toggle.textContent='吸气中';
- const room=document.querySelector('#p'+(mode==='ah'?4:5)+' .practice-room');
- room.classList.add('inhale');
- $(mode+'Cue').textContent='轻轻吸气';
- $(mode+'Hint').textContent='音乐马上继续';
- const count=$(mode+'Count');count.style.display='flex';count.textContent=seconds+' 秒';
- let left=seconds;
- function tick(){
-   if(left<=1){count.style.display='none';room.classList.remove('inhale');startPhrase(mode);return}
-   left--;count.textContent=left+' 秒';phrasePauseTimer=setTimeout(tick,1000);
- }
- phrasePauseTimer=setTimeout(tick,1000);
-}
-function startPhrase(mode){
- if(!activeMode||activeMode!==mode)return;
- renderPracticePhrase(mode,phraseIndex);
- $(mode+'Cue').textContent='跟着旋律，轻轻唱';
- $(mode+'Hint').textContent=mode==='ah'?'跟着这一段旋律发出“啊”':'跟着这一段歌词轻轻唱';
- audioEl.pause();audioEl.src=PHRASE_AUDIO[phraseIndex];audioEl.load();audioEl.currentTime=0;audioEl.muted=false;audioEl.volume=1;
- setStatuses('正在播放');
- const btn=$(mode==='ah'?'ahToggleBtn':'lyricToggleBtn');btn.disabled=false;btn.textContent='暂停';
- audioEl.play().catch(()=>{
-   $(mode+'Cue').textContent='音频暂时无法播放';
-   $(mode+'Hint').textContent='请再按一次开始练习';
-   $(mode+'Btn').disabled=false;
- });
-}
-function onPracticePhraseEnd(){
- if(!activeMode)return;
- const mode=activeMode;audioEl.pause();
- const toggle=$(mode==='ah'?'ahToggleBtn':'lyricToggleBtn');toggle.disabled=true;toggle.textContent='吸气中';
- if(phraseIndex>=PHRASES.length-1){completePractice();return}
- phraseIndex++;
- setInhaleCue(mode,2);
-}
-function startPractice(mode){
- clearJobs();clearTimeout(phrasePauseTimer);if(phraseWatch)clearInterval(phraseWatch);phraseWatch=null;
- stopAudio(true);if(mode==='ah')$('toLyricBtn').style.display='none';else $('finishBtn').style.display='none';
- activeMode=mode;phraseIndex=0;
- const prefix=mode;const room=document.querySelector('#p'+(mode==='ah'?4:5)+' .practice-room');
- room.classList.add('inhale');$(prefix+'Btn').disabled=true;
- if(mode==='ah')$('ahToggleBtn').disabled=true;else $('lyricToggleBtn').disabled=true;
- $(prefix+'Cue').textContent='轻轻吸气';$(prefix+'Hint').textContent='音乐马上开始';
- $(prefix+'Count').style.display='flex';$(prefix+'Count').textContent='2 秒';
- renderPracticePhrase(mode,0);
- // 用户点击开始后，先用同一音频元素申请播放权限，再进入自动分段播放。
- audioEl.src=PHRASE_AUDIO[0];audioEl.load();audioEl.muted=true;
- audioEl.play().then(()=>{audioEl.pause();audioEl.muted=false;}).catch(()=>{});
- let left=2;
- function tick(){if(left<=1){$(prefix+'Count').style.display='none';room.classList.remove('inhale');startPhrase(mode);return}left--;$(prefix+'Count').textContent=left+' 秒';phrasePauseTimer=setTimeout(tick,1000)}
- phrasePauseTimer=setTimeout(tick,1000);
-}
-function completePractice(){
- if(!activeMode)return;const mode=activeMode;activeMode=null;
- clearTimeout(phrasePauseTimer);if(phraseWatch)clearInterval(phraseWatch);phraseWatch=null;
- const prefix=mode;audioEl.pause();const toggle=$(mode==='ah'?'ahToggleBtn':'lyricToggleBtn');toggle.disabled=true;toggle.textContent='练习完成';
- $(prefix+'Cue').textContent='这一段唱完了';$(prefix+'Hint').textContent='可以放松休息一下';$(prefix+'Label').textContent='练习完成';
- $(prefix+'Btn').disabled=false;$(prefix+'Btn').textContent='再唱一次';$(prefix+'Btn').onclick=()=>startPractice(mode);
- setStatuses('播放完成');if(mode==='ah')$('toLyricBtn').style.display='inline-block';else $('finishBtn').style.display='inline-block';
-}
+function setInhaleCue(mode,seconds){window.setMoonProgress?.(0);$(mode+'Cue').textContent='轻轻吸气';$(mode+'Hint').textContent='';const count=$(mode+'Count');count.style.display='block';count.textContent=String(seconds);count.style.opacity='.45';window.setMoonState?.('inhale');let left=seconds;function tick(){if(left<=1){count.style.display='none';startPhrase(mode);return}left--;count.textContent=String(left);phrasePauseTimer=setTimeout(tick,1000)}phrasePauseTimer=setTimeout(tick,1000);}
+function startPhrase(mode){if(!activeMode||activeMode!==mode)return;window.setMoonProgress?.(0);window.setMoonState?.('sound');renderPracticePhrase(mode,phraseIndex);$(mode+'Cue').textContent='跟着旋律，轻轻唱';$(mode+'Hint').textContent='';audioEl.pause();audioEl.src=PHRASE_AUDIO[phraseIndex];audioEl.load();audioEl.currentTime=0;audioEl.muted=false;audioEl.volume=1;setStatuses('');window.setMoonState?.('sound');audioEl.play().catch(()=>{$(mode+'Cue').textContent='请再按一次开始';$(mode+'Btn').disabled=false;});}
+function onPracticePhraseEnd(){if(!activeMode)return;const mode=activeMode;audioEl.pause();if(phraseIndex>=PHRASES.length-1){completePractice();return}phraseIndex++;setInhaleCue(mode,2);}
+function startPractice(mode){clearJobs();clearTimeout(phrasePauseTimer);if(phraseWatch)clearInterval(phraseWatch);phraseWatch=null;stopAudio(true);activeMode=mode;phraseIndex=0;const prefix=mode;$(prefix+'Btn').disabled=true;$(prefix+'Cue').textContent='慢慢准备';$(prefix+'Hint').textContent='';$(prefix+'Count').style.display='none';renderPracticePhrase(mode,0);window.setMoonState?.('settle');audioEl.src=PHRASE_AUDIO[0];audioEl.load();audioEl.muted=true;audioEl.play().then(()=>{audioEl.pause();audioEl.muted=false}).catch(()=>{audioEl.muted=false});let ready=4;function wait(){if(!activeMode||activeMode!==mode)return;if(ready--<=0){inhale();return}phrasePauseTimer=setTimeout(wait,1000)}function inhale(){$(prefix+'Cue').textContent='轻轻吸气';window.setMoonState?.('inhale');let left=2;function tick(){if(left<=1){$(prefix+'Count').style.display='none';startPhrase(mode);return}left--;phrasePauseTimer=setTimeout(tick,1000)}phrasePauseTimer=setTimeout(tick,1000)}wait();}
+function completePractice(){if(!activeMode)return;const mode=activeMode;activeMode=null;clearTimeout(phrasePauseTimer);if(phraseWatch)clearInterval(phraseWatch);phraseWatch=null;audioEl.pause();$(mode+'Cue').textContent='这一段唱完了';$(mode+'Hint').textContent='';$(mode+'Label').textContent='完成';$(mode+'Btn').style.display='none';window.setMoonState?.('idle');if(mode==='ah')$('toLyricBtn').style.display='inline-block';else $('finishBtn').style.display='inline-block';}
 audioEl.addEventListener('timeupdate',()=>{
  updateAudioUI();
  if(activeMode&&audioEl.duration&&isFinite(audioEl.duration)){
    const remaining=audioEl.duration-audioEl.currentTime;
-   if(remaining<=1.55){const orb=$(activeMode+'Orb');if(orb)orb.classList.add('filling')}
+   const fill=Math.max(0,Math.min(1,(3.2-remaining)/3.2));
+   window.setMoonProgress?.(fill);
+   window.setMoonState?.(remaining<=3.2?'filling':'sound');
  }
 });
 audioEl.addEventListener('loadedmetadata',updateAudioUI);
-audioEl.addEventListener('play',()=>{if(!audioEl.muted)setStatuses('正在播放')});
+audioEl.addEventListener('play',()=>{if(!audioEl.muted)setStatuses('');window.resumeMoonAudio?.()});
 audioEl.addEventListener('pause',()=>{if(!audioEl.ended&&!activeMode)setStatuses('已暂停')});
 audioEl.addEventListener('ended',()=>{updateAudioUI();if(activeMode)onPracticePhraseEnd();else{setStatuses('播放完成');$('listenPlayBtn').textContent='重新播放'}});
 audioEl.addEventListener('error',()=>setStatuses('音频读取失败'));
 updateAudioUI();
+</script>
+
+<script type="module">
+let THREE = null;
+try {
+  THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+} catch (primaryError) {
+  try { THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js'); }
+  catch (fallbackError) {
+    document.getElementById('threeScene')?.classList.add('fallback');
+    console.error('Three.js 加载失败，训练页面仍可使用，但月亮视觉暂不可用。', fallbackError);
+  }
+}
+
+if (THREE) (function(){
+const host = document.getElementById('threeScene');
+if(!host) return;
+
+// Bridge from the established training flow to the visual system.
+// Breath changes are eased over time so state transitions never snap.
+let moonState = 'idle';
+let moonProgress = 0;
+let drivenBreath = 0.5;
+window.setMoonState = (value) => { moonState = value || 'idle'; };
+window.setMoonProgress = (value) => { moonProgress = Math.max(0, Math.min(1, Number(value) || 0)); };
+// The training audio uses the native HTMLAudioElement, so no WebAudio context is required.
+window.resumeMoonAudio = () => Promise.resolve();
+
+/* ---------- renderer / camera ---------- */
+let renderer;
+try{
+  renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:'high-performance'});
+}catch(e){ return; }
+const PR = Math.min(window.devicePixelRatio || 1, 2);
+renderer.setPixelRatio(PR);
+renderer.setClearColor(0x000000, 0);
+host.appendChild(renderer.domElement);
+
+const FOV = 35;
+const tanHalf = Math.tan(THREE.MathUtils.degToRad(FOV/2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(FOV, 1, 10, 5000);
+let W = 1, H = 1, camZ = 1000;
+const MOBILE = window.innerWidth < 700;
+
+const hex = h => { const n = parseInt(h.slice(1),16); return [(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]; };
+const v3 = h => new THREE.Vector3(...hex(h));
+
+/* ---------- breathing: slow, continuous, eased ---------- */
+const BREATH_PERIOD = 10.5;
+function breath(t){
+  const c = 0.5 - 0.5*Math.cos((t/BREATH_PERIOD)*Math.PI*2);
+  const s = c*c*(3-2*c);
+  return c*0.45 + s*0.55;
+}
+const SCALE_MIN = 0.72, SCALE_MAX = 1.16;
+
+const root = new THREE.Group();
+scene.add(root);
+const floater = new THREE.Group();   // sphere + halo float gently with the breath
+root.add(floater);
+
+/* render order: 0 pool/halo -> 1 back dust + inner motes -> 2 moonstone sphere -> 3 front dust */
+
+/* ---------- soft pool of mist beneath (grounding, very faint) ---------- */
+const poolMat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, depthTest:false,
+  uniforms:{ uA:{value:.14}, uCol:{value:v3('#8697bd')} },
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 vUv;uniform float uA;uniform vec3 uCol;
+    void main(){vec2 p=(vUv-.5)*2.;float d=length(p);float a=exp(-d*d*3.4)*smoothstep(1.,.55,d);gl_FragColor=vec4(uCol,a*uA);}`
+});
+const pool = new THREE.Mesh(new THREE.PlaneGeometry(2,2), poolMat);
+pool.renderOrder = 0;
+root.add(pool);
+
+/* ---------- luminous white halo ---------- */
+const HALO_R = 3.9;
+const haloMat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, depthTest:false,
+  uniforms:{
+    uBreath:{value:0}, uSc:{value:1}, uHs:{value:HALO_R},
+    uA:{value:v3('#ffffff')}, uB:{value:v3('#f1f5fd')}, uC:{value:v3('#dde6f6')}
+  },
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`
+    varying vec2 vUv;uniform float uBreath;uniform float uSc;uniform float uHs;
+    uniform vec3 uA;uniform vec3 uB;uniform vec3 uC;
+    void main(){
+      vec2 p=(vUv-.5)*2.;float l=length(p);
+      float dr=l*uHs;
+      float over=max(dr-uSc,0.);
+      float aura=exp(-over*3.0)*.58+exp(-over*.85)*.30+exp(-over*8.)*.30*(.55+.45*uBreath);
+      vec3 col=mix(uA,uB,smoothstep(0.,1.4,over));
+      col=mix(col,uC,smoothstep(.8,3.,over)*.7);
+      float a=aura*(.58+.34*uBreath)*smoothstep(1.,.6,l);
+      gl_FragColor=vec4(col,clamp(a,0.,1.));
+    }`
+});
+const halo = new THREE.Mesh(new THREE.PlaneGeometry(2,2), haloMat);
+halo.position.z = -3.2;
+halo.renderOrder = 0;
+floater.add(halo);
+
+/* ---------- moonstone sphere: translucent, frosted, silvery-white with a cool inner sheen ---------- */
+const sphereMat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, depthTest:false,
+  uniforms:{
+    uTime:{value:0}, uBreath:{value:0},
+    cBlue:{value:v3('#c9d5ea')}, cLav:{value:v3('#dde3f1')}, cPink:{value:v3('#eef0f7')},
+    cDeep:{value:v3('#8c9dc2')}, cSheen:{value:v3('#b8cdf0')}
+  },
+  vertexShader:`
+    uniform float uTime;uniform float uBreath;
+    varying vec3 vN;varying vec3 vVP;varying vec3 vP;
+    void main(){
+      vec3 p=position;
+      float n=sin(p.x*2.6+uTime*.45)+sin(p.y*3.2-uTime*.38)+sin(p.z*2.9+uTime*.32);
+      p*=1.+.005*n*(.4+.6*uBreath);
+      vP=position;
+      vec4 mv=modelViewMatrix*vec4(p,1.);
+      vVP=mv.xyz;vN=normalize(normalMatrix*normal);
+      gl_Position=projectionMatrix*mv;
+    }`,
+  fragmentShader:`
+    uniform float uTime;uniform float uBreath;
+    uniform vec3 cBlue;uniform vec3 cLav;uniform vec3 cPink;uniform vec3 cDeep;uniform vec3 cSheen;
+    varying vec3 vN;varying vec3 vVP;varying vec3 vP;
+    float h21(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+    float h31(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+    float vn(vec3 x){
+      vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+      return mix(mix(mix(h31(i),h31(i+vec3(1.,0.,0.)),f.x),mix(h31(i+vec3(0.,1.,0.)),h31(i+vec3(1.,1.,0.)),f.x),f.y),
+                 mix(mix(h31(i+vec3(0.,0.,1.)),h31(i+vec3(1.,0.,1.)),f.x),mix(h31(i+vec3(0.,1.,1.)),h31(i+vec3(1.,1.,1.)),f.x),f.y),f.z);
+    }
+    float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}
+    void main(){
+      float t=uTime;
+      vec3 N=normalize(vN);vec3 V=normalize(-vVP);
+      vec3 L=normalize(vec3(-.45,.65,.62));
+      float nv=clamp(dot(N,V),0.,1.);
+      float rim=1.-nv;
+      float fres=pow(rim,2.2);
+      float diff=dot(N,L)*.5+.5;
+
+      /* slow interior mist, strictly silver-white / ice tones */
+      vec3 P=normalize(vP);
+      vec3 q=P*1.5+vec3(0.,t*.03,0.);
+      vec3 w=vec3(fbm(q+vec3(0.,0.,t*.045)),fbm(q+5.2),fbm(q+9.1-t*.035));
+      float n1=fbm(q*1.25+w*1.7);
+      float n2=fbm(q*2.0-w*1.3+3.);
+
+      vec3 col=mix(cBlue,cLav,smoothstep(.28,.72,n1));
+      col=mix(col,cPink,smoothstep(.5,.88,n2)*.65);
+      col=mix(col,cDeep,smoothstep(.30,.95,rim)*.40);
+
+      /* moonstone adularescence: a cool blue sheen drifting on the shadow side */
+      vec3 sd=normalize(vec3(.55,-.45,.55));
+      float shf=pow(max(dot(N,sd),0.),1.5);
+      col=mix(col,cSheen,pow(rim,1.4)*shf*.6);
+
+      /* luminous pearl core, opens as it breathes in */
+      float core=pow(nv,2.4);
+      col=mix(col,vec3(1.,.995,.985),core*(.50+.30*uBreath));
+
+      /* three-dimensional volume: cool shadow side, bright lit side */
+      col*=mix(vec3(.80,.85,.94),vec3(1.03),smoothstep(.05,.8,diff));
+
+      /* soft light pooling on the far inner wall */
+      float caus=pow(max(dot(N,-L),0.),2.2)*smoothstep(.15,.85,rim+.3);
+      col=mix(col,vec3(1.,.985,.96),caus*.5);
+
+      /* silvery rim */
+      col=mix(col,vec3(.93,.96,1.),fres*.30);
+
+      /* broad frosted highlights */
+      vec3 R=reflect(-L,N);
+      float sp=max(dot(R,V),0.);
+      float s1=pow(sp,10.)*.42,s2=pow(sp,56.)*.36;
+      col+=vec3(1.)*(s1+s2);
+
+      /* thin luminous edge */
+      float edge=pow(rim,5.5);
+      col=mix(col,vec3(1.),edge*.8);
+
+      /* frosted micro grain */
+      float g=h21(gl_FragCoord.xy*.9+fract(t*.5)*40.)-.5;
+      col+=g*.03;
+
+      float a=.32+.38*fres+.14*n1+(1.-diff)*.10+caus*.14+(s1+s2)*.55+edge*.40;
+      a+=g*.05;
+      a*=.94+.06*uBreath;
+      gl_FragColor=vec4(clamp(col,0.,1.),clamp(a,0.,.93));
+    }`
+});
+const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), sphereMat);
+sphere.renderOrder = 2;
+floater.add(sphere);
+
+/* ---------- star-dust: belt + cloud + flowing silk ribbons + motes inside the crystal ---------- */
+const BELT = MOBILE ? 2200 : 4400;
+const RIBN = MOBILE ? 4 : 6;
+const RIBP = MOBILE ? 150 : 300;
+const INN  = MOBILE ? 140 : 280;
+const OUT  = BELT + RIBN*RIBP;
+const COUNT = OUT + INN;
+
+const aOrbit = new Float32Array(COUNT*4);   // orbit radius, angle, y, angular speed
+const aRand  = new Float32Array(COUNT*4);   // phase, bob freq, bob amp, twinkle speed
+const aRib   = new Float32Array(COUNT*3);   // ribbon: amplitude, frequency, phase
+const aSize  = new Float32Array(COUNT);
+const aStar  = new Float32Array(COUNT);
+const aInner = new Float32Array(COUNT);
+const aColor = new Float32Array(COUNT*3);
+const pos0   = new Float32Array(COUNT*3);
+
+/* silver / ice / pearl, with the faintest champagne glint */
+const palette = [
+  '#98abd0','#98abd0','#98abd0','#b0bfdc','#b0bfdc','#b0bfdc','#8498c2','#8498c2',
+  '#c6d2e8','#c6d2e8','#a3b2d0','#a3b2d0','#ffffff','#ffffff','#e4d5b2'
+].map(hex);
+const innerPalette = ['#ffffff','#f1f5fd','#e3ebf8','#fff8e8'].map(hex);
+const gauss = () => { let u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+const rnd = Math.random;
+
+/* ribbons: each is a rigid, slowly undulating stream of glitter */
+const ribbons = [];
+for(let k=0;k<RIBN;k++){
+  const r0 = 1.62 + (k/(RIBN-1))*1.25 + rnd()*0.08;
+  ribbons.push({
+    r0, amp: 0.20 + rnd()*0.32, freq: (k%3)+1 + (k%2?0:1)*0 , phase: rnd()*6.283,
+    y0: (rnd()-0.5)*0.22,
+    w: (0.20/Math.pow(r0,1.5))*(0.9+rnd()*0.2)*(k===3?-1:1)
+  });
+}
+
+for(let i=0;i<COUNT;i++){
+  let orbitR, y, w, ang = rnd()*Math.PI*2;
+  let ribA=0, ribF=1, ribP=0;
+  let cat = 0; // 0 belt/cloud, 1 ribbon, 2 inner
+  if(i>=OUT) cat = 2; else if(i>=BELT) cat = 1;
+
+  if(cat===2){
+    const r = 0.10 + 0.62*Math.pow(rnd(),0.8);
+    const th = (35 + 110*rnd())*Math.PI/180;
+    orbitR = r*Math.sin(th); y = r*Math.cos(th);
+    w = (0.10 + 0.20*rnd())*(rnd()<0.5?-1:1);
+  } else if(cat===1){
+    const rb = ribbons[Math.floor((i-BELT)/RIBP)];
+    orbitR = rb.r0 + gauss()*0.035;
+    y = rb.y0 + gauss()*0.028;
+    w = rb.w; ribA = rb.amp; ribF = rb.freq; ribP = rb.phase;
+  } else if(rnd()<0.14){
+    const r = 1.46 + 1.25*Math.pow(rnd(),1.1);
+    const th = (40 + 100*rnd())*Math.PI/180;
+    orbitR = r*Math.sin(th); y = r*Math.cos(th);
+    w = (0.25/Math.pow(orbitR,1.5))*(0.6+0.8*rnd());
+  } else {
+    const r = 1.42 + 1.85*Math.pow(rnd(),1.3);
+    const sigma = 0.08 + 0.09*(r-1.42);
+    y = rnd()<0.06 ? gauss()*0.5 : gauss()*sigma;
+    orbitR = r;
+    w = (0.24/Math.pow(r,1.5))*(0.65+0.7*rnd())*(rnd()<0.06?-0.7:1);
+  }
+  aOrbit.set([orbitR, ang, y, w], i*4);
+  aRand.set([rnd()*6.283, 0.25+rnd()*0.55, 0.015+rnd()*0.05, 0.5+rnd()*1.8], i*4);
+  aRib.set([ribA, ribF, ribP], i*3);
+  aInner[i] = cat===2 ? 1 : 0;
+
+  let s, star = 0;
+  const k = rnd();
+  if(cat===2){ s = 0.018 + rnd()*rnd()*0.05; }
+  else if(cat===1){ s = k<0.75 ? 0.008 + rnd()*rnd()*0.014 : 0.016 + rnd()*0.018; }
+  else if(k<0.64) s = 0.008 + rnd()*rnd()*0.014;
+  else if(k<0.89) s = 0.018 + rnd()*0.018;
+  else if(k<0.968){ s = 0.026 + rnd()*0.03; star = 1; }
+  else s = 0.09 + rnd()*0.08;
+  aSize[i] = s; aStar[i] = star;
+  const c = cat===2 ? innerPalette[(rnd()*innerPalette.length)|0] : palette[(rnd()*palette.length)|0];
+  aColor.set(c, i*3);
+}
+const pg = new THREE.BufferGeometry();
+pg.setAttribute('position', new THREE.BufferAttribute(pos0,3));
+pg.setAttribute('aOrbit', new THREE.BufferAttribute(aOrbit,4));
+pg.setAttribute('aRand',  new THREE.BufferAttribute(aRand,4));
+pg.setAttribute('aRib',   new THREE.BufferAttribute(aRib,3));
+pg.setAttribute('aSize',  new THREE.BufferAttribute(aSize,1));
+pg.setAttribute('aStar',  new THREE.BufferAttribute(aStar,1));
+pg.setAttribute('aInner', new THREE.BufferAttribute(aInner,1));
+pg.setAttribute('aColor', new THREE.BufferAttribute(aColor,3));
+
+function makeDustMat(pass){
+  return new THREE.ShaderMaterial({
+    transparent:true, depthWrite:false, depthTest:false,
+    uniforms:{
+      uTime:{value:0}, uBreath:{value:0}, uSc:{value:1}, uR:{value:100}, uPx:{value:800}, uMin:{value:1.5},
+      uPass:{value:pass}, uBg:{value:v3('#dfe6f2')}
+    },
+    vertexShader:`
+      attribute vec4 aOrbit;attribute vec4 aRand;attribute vec3 aRib;attribute float aSize;attribute float aStar;attribute float aInner;attribute vec3 aColor;
+      uniform float uTime;uniform float uBreath;uniform float uSc;uniform float uR;uniform float uPx;uniform float uMin;uniform float uPass;
+      varying vec3 vCol;varying float vDepth;varying float vTw;varying float vSoft;varying float vStar;varying float vEdge;varying float vInner;
+      void main(){
+        float ang=aOrbit.y+uTime*aOrbit.w;
+        float rad,y;
+        if(aInner>.5){
+          rad=aOrbit.x*uSc*(1.+.06*sin(uTime*aRand.y+aRand.x));
+          y=aOrbit.z*uSc+sin(uTime*aRand.y*.9+aRand.x*3.)*.03;
+        }else{
+          float rs=.90+.20*uBreath;
+          rad=aOrbit.x*rs+sin(uTime*aRand.y*.7+aRand.x*2.)*.05;
+          y=aOrbit.z*(.9+.2*uBreath)+sin(uTime*aRand.y+aRand.x*3.)*aRand.z;
+          /* silk-ribbon undulation (zero for ordinary dust) */
+          y+=aRib.x*sin(ang*aRib.y+aRib.z+uTime*.12);
+          rad*=1.+aRib.x*.22*sin(ang*(aRib.y+1.)+aRib.z*1.7-uTime*.1);
+        }
+        vec3 p=vec3(cos(ang)*rad,y,sin(ang)*rad);
+        vec4 wp=modelMatrix*vec4(p,1.);
+        bool front=wp.z>0.;
+        bool skip=(aInner>.5)?(uPass>.5):((uPass>.5)?!front:front);
+        if(skip){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;return;}
+        vec4 mv=viewMatrix*wp;
+        float t=clamp(wp.z/(uR*3.1)*.5+.5,0.,1.);
+        vDepth=t;
+        vSoft=smoothstep(.07,.10,aSize);
+        vStar=aStar;vInner=aInner;vCol=aColor;
+        float s=.5+.5*sin(uTime*aRand.w+aRand.x);
+        vTw=mix(.58+.42*s,.10+.90*s*s,aStar);
+        float size=aSize*uR*(.62+.85*t)*mix(1.,2.5,aStar);
+        float ps=size*uPx/(-mv.z);
+        gl_PointSize=max(ps,uMin);
+        gl_Position=projectionMatrix*mv;
+        vec2 ndc=gl_Position.xy/gl_Position.w;
+        vEdge=smoothstep(1.04,.78,abs(ndc.x))*smoothstep(1.04,.8,abs(ndc.y));
+      }`,
+    fragmentShader:`
+      uniform vec3 uBg;
+      varying vec3 vCol;varying float vDepth;varying float vTw;varying float vSoft;varying float vStar;varying float vEdge;varying float vInner;
+      void main(){
+        vec2 c=gl_PointCoord-.5;float d=length(c)*2.;
+        if(d>1.)discard;
+        float core=1.-d;
+        float sharp=pow(core,2.0);
+        float disc=smoothstep(1.,.72,d)*.30+smoothstep(1.,.9,d)*.08;
+        float a=mix(sharp,disc,vSoft);
+        float star=(exp(-abs(c.x)*32.)*exp(-abs(c.y)*5.5)+exp(-abs(c.y)*32.)*exp(-abs(c.x)*5.5))*vStar;
+        a=max(a,star*.9*(1.-d*.55));
+        float depthA=.24+.76*vDepth;
+        vec3 col=mix(vCol,uBg,(1.-vDepth)*.45*(1.-vInner));
+        col=mix(col,vec3(1.),pow(core,4.)*.75*(1.-vSoft)+star*.7);
+        float alpha=a*depthA*mix(vTw,1.,vSoft*.6)*mix(.95,.55,vSoft)*vEdge;
+        alpha*=mix(1.,1.5,vInner);
+        gl_FragColor=vec4(col,clamp(alpha,0.,1.));
+      }`
+  });
+}
+const dustBackMat  = makeDustMat(0);
+const dustFrontMat = makeDustMat(1);
+const dustMats = [dustBackMat, dustFrontMat];
+
+const dustBack = new THREE.Points(pg, dustBackMat);
+const dustFront = new THREE.Points(pg, dustFrontMat);
+[dustBack, dustFront].forEach(d => d.frustumCulled = false);
+dustBack.renderOrder = 1;
+dustFront.renderOrder = 3;
+
+const belt = new THREE.Group();
+belt.rotation.x = 0.30;
+belt.rotation.z = -0.07;
+belt.add(dustBack, dustFront);
+root.add(belt);
+
+/* ---------- layout: follow the active page's visual space ---------- */
+const state = { cx:0, cy:0, R:100, init:false };
+function targetRect(){
+  const el = document.querySelector('.page.on .visual-space');
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(r.height < 10) return null;
+  return r;
+}
+function resize(){
+  W = window.innerWidth; H = window.innerHeight;
+  renderer.setSize(W, H, false);
+  renderer.domElement.style.width = '100%';
+  renderer.domElement.style.height = '100%';
+  camera.aspect = W/H;
+  camZ = (H/2)/tanHalf;
+  camera.position.set(0,0,camZ);
+  camera.near = camZ*0.2; camera.far = camZ*3;
+  camera.updateProjectionMatrix();
+  dustMats.forEach(m => { m.uniforms.uPx.value = (H*PR)/(2*tanHalf); m.uniforms.uMin.value = 1.5*PR; });
+  state.init = false;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const ptr = {x:0,y:0,tx:0,ty:0};
+window.addEventListener('pointermove', e=>{ ptr.tx = (e.clientX/W-.5)*2; ptr.ty = (e.clientY/H-.5)*2; }, {passive:true});
+
+/* ---------- loop ---------- */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock = new THREE.Clock();
+let T = 0;
+function frame(){
+  const dt = Math.min(clock.getDelta(), 0.05);
+  T += reduce ? dt*0.35 : dt;
+
+  const rect = targetRect();
+  if(rect){
+    const tcx = rect.left + rect.width/2;
+    const tcy = rect.top + rect.height/2;
+    const tR = Math.max(40, Math.min(rect.height*0.285, (rect.width*0.5)/2.85, 175));
+    if(!state.init){ state.cx=tcx; state.cy=tcy; state.R=tR; state.init=true; }
+    const k = 1 - Math.pow(0.0008, dt);
+    state.cx += (tcx-state.cx)*k; state.cy += (tcy-state.cy)*k; state.R += (tR-state.R)*k;
+  }
+
+  const ambientBreath = breath(T);
+  let targetBreath = ambientBreath;
+  if (moonState === 'settle') targetBreath = 0.42;
+  else if (moonState === 'inhale') targetBreath = 1.0;
+  else if (moonState === 'exhale') targetBreath = 0.0;
+  else if (moonState === 'sound') targetBreath = 0.42 + 0.07*Math.sin(T*0.62);
+  else if (moonState === 'filling') targetBreath = Math.max(ambientBreath, 0.46 + 0.54*moonProgress);
+
+  // Smooth, deliberately slow easing: large visible volume change without a sudden pop.
+  drivenBreath += (targetBreath-drivenBreath) * (1-Math.exp(-dt*0.92));
+  const b = THREE.MathUtils.clamp(drivenBreath, 0, 1);
+  const bl = b*0.78 + breath(T - 1.1)*0.22;
+  const sc = SCALE_MIN + (SCALE_MAX-SCALE_MIN)*b;
+
+  root.position.set(state.cx - W/2, H/2 - state.cy, 0);
+  root.scale.setScalar(state.R);
+  sphere.scale.setScalar(sc);
+  floater.position.y = (b-0.5)*0.12 + Math.sin(T*0.23)*0.015;
+
+  halo.scale.setScalar(HALO_R*(camZ + 3.2*state.R)/camZ);
+  haloMat.uniforms.uBreath.value = b;
+  haloMat.uniforms.uSc.value = sc;
+
+  pool.position.set(0, -1.52, -0.4);
+  pool.scale.set(2.5*(0.82+0.3*b), 0.20, 1);
+  poolMat.uniforms.uA.value = 0.17 - 0.06*b;
+
+  sphereMat.uniforms.uTime.value = T;
+  sphereMat.uniforms.uBreath.value = b;
+
+  dustMats.forEach(m=>{
+    m.uniforms.uTime.value = T;
+    m.uniforms.uBreath.value = bl;
+    m.uniforms.uSc.value = sc;
+    m.uniforms.uR.value = state.R;
+  });
+
+  ptr.x += (ptr.tx-ptr.x)*0.03; ptr.y += (ptr.ty-ptr.y)*0.03;
+  belt.rotation.x = 0.30 + ptr.y*0.07 + Math.sin(T*0.11)*0.025;
+  belt.rotation.y = ptr.x*0.10 + Math.sin(T*0.08)*0.03;
+  belt.rotation.z = -0.07 + Math.sin(T*0.07)*0.02;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
